@@ -1,6 +1,6 @@
 FROM python:3.11-slim
 WORKDIR /app
-COPY tracking/requirements.txt /app/requirements.txt
+COPY tracking/requirements.lock.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 COPY tracking /app/tracking
 USER 65534

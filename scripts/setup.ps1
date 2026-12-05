@@ -17,7 +17,7 @@ if(-not $SkipInstall){
  $env:SCARF_ANALYTICS='false'
  $env:NEXT_TELEMETRY_DISABLED='1'
  if(-not (Test-Path .venv/Scripts/python.exe)){python -m venv .venv; Assert-Native}
- .venv/Scripts/python -m pip --disable-pip-version-check --cache-dir .cache/pip install -r tracking/requirements.txt
+ .venv/Scripts/python -m pip --disable-pip-version-check --cache-dir .cache/pip install -r tracking/requirements.lock.txt
  Assert-Native
  foreach($project in '.', 'backend','frontend'){
   npm.cmd --prefix $project ci --no-fund --no-audit

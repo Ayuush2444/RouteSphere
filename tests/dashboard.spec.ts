@@ -30,10 +30,24 @@ for(const [role,heading] of views){
    await expect(page.getByRole("heading",{name:"Timeline"})).toBeVisible();
    await page.screenshot({path:"evidence/01_frontend/screenshots/"+role+"-shipment.png",fullPage:true});
   }
+  if(role==="warehouse"){
+   await page.getByRole("button",{name:"Inventory",exact:true}).click();
+   await expect(page.getByRole("heading",{name:"On-hand inventory"})).toBeVisible();
+   await page.screenshot({path:"evidence/01_frontend/screenshots/warehouse-inventory.png",fullPage:true});
+  }
+  if(role==="admin"){
+   for(const [nav,section] of [["Fleet","Vehicles"],["Maintenance","Maintenance schedule"],["Accounts","Accounts"]]){
+    await page.getByRole("button",{name:nav,exact:true}).click();
+    await expect(page.getByRole("heading",{name:section,exact:true}).last()).toBeVisible();
+    await expect(page.locator("tbody tr").first()).toBeVisible();
+    await page.screenshot({path:"evidence/01_frontend/screenshots/admin-"+nav.toLowerCase()+".png",fullPage:true});
+   }
+  }
   if(role==="dispatcher"){
    await page.setViewportSize({width:780,height:1000});
    await page.screenshot({path:"evidence/01_frontend/responsive_screenshots/tablet.png",fullPage:true});
    await page.setViewportSize({width:390,height:844});
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
    await page.screenshot({path:"evidence/01_frontend/responsive_screenshots/mobile.png",fullPage:true});
    await page.setViewportSize({width:1440,height:1000});
    await page.goto("/api/docs/");

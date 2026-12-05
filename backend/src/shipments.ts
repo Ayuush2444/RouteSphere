@@ -119,6 +119,16 @@ shipments.post("/:id/warehouse",permit("warehouse"),async(req,res)=>{
  await transaction(async c=>{
   const row=await getShipment(req,c,true);
   if(data.action==="prepare") await recordStatus(c,row,"ready",req.user.id,req.requestId);
+  if(["receive","load","unload","handover"].includes(data.action)){
+   const ledger=await c.query("SELECT kind,delta FROM warehouse_movements WHERE shipment_id=$1",[row.id]);
+   if(ledger.rows.some(entry=>entry.kind===data.action)) return;
+   const balance=ledger.rows.reduce((sum,entry)=>sum+entry.delta,0);
+   const inbound=["receive","unload"].includes(data.action);
+   if(inbound&&balance!==0) throw conflict("Shipment is already in warehouse inventory");
+   if(!inbound&&balance!==1) throw conflict("Receive or unload the shipment before releasing it");
+   if(data.action==="load"&&!["ready","assigned","in_transit"].includes(row.status)) throw conflict("Prepare the shipment before loading it");
+   await c.query("INSERT INTO warehouse_movements(shipment_id,warehouse_id,actor_id,kind,delta) VALUES($1,$2,$3,$4,$5)",[row.id,row.warehouse_id,req.user.id,data.action,inbound?1:-1]);
+  }
   await c.query("INSERT INTO warehouse_activity(shipment_id,actor_id,action,barcode) VALUES($1,$2,$3,$4)",[row.id,req.user.id,data.action,data.barcode??null]);
  });
  res.sendStatus(204);

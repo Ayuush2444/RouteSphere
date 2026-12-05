@@ -2792,6 +2792,19 @@
           }
         }
       }
+    },
+    "/warehouse/inventory": {
+      "get": {
+        "summary": "List stock in the assigned warehouse",
+        "responses": {
+          "200": {
+            "description": "On-hand shipments and package counts"
+          },
+          "403": {
+            "description": "Warehouse role required"
+          }
+        }
+      }
     }
   }
 }

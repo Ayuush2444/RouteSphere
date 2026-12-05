@@ -32,6 +32,10 @@ test("shipment moves from warehouse preparation to customer delivery proof",asyn
   expect(response.status(),await response.text()).toBe(status);
   return response;
  };
+ await post("/warehouse",warehouse,{action:"receive"},204);
+ await post("/warehouse",warehouse,{action:"receive"},204);
+ const stock=await request.get("/api/v1/warehouse/inventory",{headers:warehouse});
+ expect((await stock.json()).data.some((row:{shipment_id:number})=>row.shipment_id===id)).toBe(true);
  await post("/warehouse",warehouse,{action:"scan",barcode:"DEMO-TEST-PARCEL"},204);
  await post("/warehouse",warehouse,{action:"prepare"},204);
  const assignment={driver_id:driver.user_id,vehicle_id:vehicle.id};
@@ -39,6 +43,7 @@ test("shipment moves from warehouse preparation to customer delivery proof",asyn
  const first=await post("/assignment",assignmentHeaders,assignment,201);
  const second=await post("/assignment",assignmentHeaders,assignment,201);
  expect((await first.json()).data.id).toBe((await second.json()).data.id);
+ await post("/warehouse",warehouse,{action:"load"},204);
  await post("/status",operator,{status:"in_transit"},200);
  await post("/stops/delivery",operator,{},409);
  await post("/stops/pickup",operator,{},204);

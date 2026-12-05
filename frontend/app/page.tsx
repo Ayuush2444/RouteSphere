@@ -96,6 +96,7 @@ function Dashboard({session,logout}:{session:Session;logout:()=>Promise<void>}){
  const drivers=query<Row[]>("drivers","/drivers",operational&&(section==="Drivers"||dialog==="Assign dispatch"));
  const routes=query<Row[]>("routes","/routes",section==="Routes"||dialog==="Assign dispatch");
  const routePlans=query<RouteRecord[]>("route-plans","/routes",section==="Routes");
+ const inventory=query<Row[]>("inventory","/warehouse/inventory",user.role==="warehouse"&&section==="Inventory");
  const accounts=query<Row[]>("accounts","/auth/users",user.role==="admin"&&section==="Accounts");
  const maintenance=query<Row[]>("maintenance","/maintenance",user.role==="admin"&&section==="Maintenance");
  const customers=query<Row[]>("customers","/customers",dialog==="New shipment");
@@ -104,7 +105,7 @@ function Dashboard({session,logout}:{session:Session;logout:()=>Promise<void>}){
  const location=query<{lat:number;lon:number;occurred_at:string}|Position[]|null>("location","/shipments/"+selected+"/tracking",selected!==null,5000);
  const eta=query<{eta:string|null;reason?:string}>("eta","/shipments/"+selected+"/eta",selected!==null,5000);
  const list=shipments.data?.items||[];
- const nav:ReadonlyArray<readonly [string,LucideIcon]> = [["Overview",LayoutDashboard],["Shipments",Package],...(operational?([["Fleet",Truck],["Drivers",Users],["Routes",Route]] as const):user.role==="driver"?([["Routes",Route]] as const):[]),...(user.role==="admin"?([["Maintenance",Wrench],["Accounts",Users]] as const):[]),["Notifications",Bell],["Profile",CircleHelp]] as const;
+ const nav:ReadonlyArray<readonly [string,LucideIcon]> = [["Overview",LayoutDashboard],["Shipments",Package],...(operational?([["Fleet",Truck],["Drivers",Users],["Routes",Route]] as const):user.role==="driver"?([["Routes",Route]] as const):user.role==="warehouse"?([["Inventory",Warehouse]] as const):[]),...(user.role==="admin"?([["Maintenance",Wrench],["Accounts",Users]] as const):[]),["Notifications",Bell],["Profile",CircleHelp]] as const;
  function change(next:string){setSection(next);setMobile(false);setSelected(null);setMessage("");}
  async function act(work:()=>Promise<unknown>,success:string,close=false){
   setBusy(true);setMessage("");
@@ -142,6 +143,7 @@ function Dashboard({session,logout}:{session:Session;logout:()=>Promise<void>}){
  {section==="Fleet"&&<PanelData title="Vehicles" query={vehicles} actions={user.role==="admin"?row=><button className="secondary" onClick={()=>setDialog("Edit vehicle:"+row.id)}>Edit</button>:undefined}/>}
  {section==="Drivers"&&<PanelData title="Drivers" query={drivers} actions={user.role==="admin"?row=><button className="secondary" onClick={()=>setDialog("Edit driver:"+row.user_id)}>Edit</button>:undefined}/>}
  {section==="Routes"&&<section className="panel"><div className="panel-heading"><h2>Route plans</h2></div>{routePlans.isPending?<p className="placeholder">Loading routes…</p>:routePlans.isError?<p role="alert" className="placeholder">{routePlans.error.message}</p>:routePlans.data?.length===0?<p className="placeholder">No routes found.</p>:routePlans.data?.map(record=><details className="route-plan" key={record.id}><summary>{record.name}</summary><RoutePlan record={record}/></details>)}</section>}
+ {section==="Inventory"&&<PanelData title="On-hand inventory" query={inventory}/> }
  {section==="Accounts"&&<PanelData title="Accounts" query={accounts} actions={row=>row.email!==user.email&&<button className="secondary" onClick={()=>setDialog("Edit account:"+row.id)}>Edit</button>}/>}
  {section==="Maintenance"&&<PanelData title="Maintenance schedule" query={maintenance} actions={row=>!row.completed_at&&<button disabled={busy} className="secondary" onClick={()=>void act(()=>api("/maintenance/"+row.id,access,{},"PATCH"),"Maintenance completed")}>Complete</button>}/>}
  {section==="Notifications"&&<PanelData title="Inbox" query={notices} actions={row=>!row.read_at&&<button disabled={busy} className="secondary" onClick={()=>void act(()=>api("/notifications/"+row.id,access,{},"PATCH"),"Notification read")}>Mark read</button>}/>}

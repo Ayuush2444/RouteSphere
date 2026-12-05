@@ -22,3 +22,7 @@ Try driver 1 and search for RS-1001 to send a simulated GPS update. Customer 1 c
 - Stop and restart using `./scripts/stop.ps1` and `./scripts/start.ps1`.
 - See [architecture](docs/architecture.md), [assessment matrix](ASSESSMENT_MAPPING.md), and [project verification](PROJECT_PROGRESS.md).
 
+
+## Verification
+
+Run ./scripts/run-local-ci.ps1 for local type checks, Python lint, backend unit tests and frontend component tests. Follow [operations](docs/operations.md) for the PostgreSQL-backed suite and browser screenshots. The Playwright lifecycle and route tests add synthetic deliverables and a route plan to the local demonstration dataset.

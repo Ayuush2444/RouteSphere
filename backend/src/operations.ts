@@ -32,6 +32,10 @@ operations.patch("/drivers/:id",permit("admin"),async(req,res)=>{
 });
 operations.get("/customers",permit("dispatcher"),async(_req,res)=>{ok(res,(await db.query("SELECT id,name FROM users WHERE role='customer' AND active ORDER BY id LIMIT 100")).rows);});
 operations.get("/warehouses",permit("dispatcher","warehouse","admin"),async(req,res)=>{ok(res,(await db.query("SELECT * FROM warehouses WHERE $1::int IS NULL OR id=$1 ORDER BY id",[req.user.role==="warehouse"?req.user.warehouse_id??-1:null])).rows);});
+operations.get("/warehouse/inventory",permit("warehouse"),async(req,res)=>{
+ const {rows}=await db.query("SELECT shipment_id,tracking,status,package_count FROM warehouse_inventory WHERE warehouse_id=$1 ORDER BY tracking LIMIT 100",[req.user.warehouse_id]);
+ ok(res,rows);
+});
 operations.get("/maintenance",permit("admin"),async(_req,res)=>{ok(res,(await db.query("SELECT m.*,v.plate FROM maintenance m JOIN vehicles v ON v.id=m.vehicle_id ORDER BY m.due_at LIMIT 100")).rows);});
 operations.post("/maintenance",permit("admin"),async(req,res)=>{
  const d=z.object({vehicle_id:id,description:text,due_at:date}).parse(req.body);
