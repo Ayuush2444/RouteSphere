@@ -10,3 +10,5 @@ For database-backed test execution start `docker compose -f compose.yml -f compo
 
 Operations use local health status and structured logs. Production beyond a sandbox would require an approved hosting environment, explicit TLS trust, separate least-privilege database accounts, managed storage and a monitoring and escalation service.
 
+
+After a stop, use ./scripts/start.ps1 -Https to restore the TLS profile. The stop script covers the base stack and the optional reverse proxy.

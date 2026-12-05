@@ -1,0 +1,45 @@
+
+> test
+> tsx --test test/*.test.ts
+
+{"requestId":"ec5e85c5-5588-4f89-b88c-1756a2a95248","method":"GET","route":"/api/health","status":200,"ms":4}
+✔ health and request ID (22.3037ms)
+{"requestId":"4fc9a7ee-6809-40a7-8410-8822d3bd6e2b","method":"GET","route":null,"status":401,"ms":2}
+{"requestId":"14e55c0a-561a-4dfc-a4e6-f0c9445167dd","method":"GET","route":null,"status":401,"ms":1}
+✔ invalid and missing authentication (8.9967ms)
+{"requestId":"26cd148f-301f-46d9-9a83-e548f842c892","method":"POST","route":"/login","status":422,"ms":17}
+✔ invalid login returns a safe response (20.7441ms)
+{"requestId":"4fa78383-6e10-4969-b08d-623a2ba95ce7","method":"POST","route":"/api/v1/webhooks/shipping","status":401,"ms":1}
+✔ webhook signature is mandatory (4.0945ms)
+✔ valid and invalid shipment transitions (0.3889ms)
+{"requestId":"adcbe30d-5343-47ed-9c0b-8a760c881623","method":"POST","route":"/login","status":200,"ms":87}
+{"requestId":"be7df5f0-d614-402e-a200-5eb860289eab","method":"POST","route":"/login","status":200,"ms":33}
+{"requestId":"2e47e0cb-84be-4a19-9146-57531fe3f670","method":"GET","route":"/:id","status":200,"ms":44}
+{"requestId":"1e6d8842-86d0-43bd-9b2e-26526c7bf2c5","method":"GET","route":"/:id","status":404,"ms":6}
+{"requestId":"1ab72312-2e18-4eda-ba52-643bc4c93cbb","method":"GET","route":"/:id","status":200,"ms":36}
+{"requestId":"28fb356b-7ce2-407b-b6d7-746d0a41ad58","method":"GET","route":"/:id","status":404,"ms":8}
+{"requestId":"bdf7f87c-878c-4707-af54-14ce3402c3d8","method":"GET","route":"/fleet/positions","status":403,"ms":2}
+{"requestId":"10d5c008-7af7-4bc8-97c9-ae6c7baae38b","method":"PATCH","route":"/users/:id","status":403,"ms":2}
+✔ cross-customer and cross-driver boundaries (235.4011ms)
+{"requestId":"e8c3a75a-93cb-48dd-ba69-54fd426dcc16","method":"POST","route":"/login","status":200,"ms":37}
+{"requestId":"29e6648c-d609-43b6-be15-17395c5e2798","method":"POST","route":"/refresh","status":200,"ms":8}
+{"requestId":"1bfcafab-8f72-4f25-9453-0cf832e3d2d9","method":"POST","route":"/refresh","status":401,"ms":3}
+{"requestId":"1a58afc1-9707-4a3b-a017-2ddd86aa901a","method":"POST","route":"/refresh","status":401,"ms":4}
+{"requestId":"cdc29d40-f841-4162-9649-12ce728bbd88","method":"GET","route":null,"status":401,"ms":0}
+✔ refresh rotation, replay revocation and expired JWT (63.8187ms)
+{"requestId":"7a3daaed-e8ec-4347-ba16-93dfe636678c","method":"POST","route":"/login","status":200,"ms":31}
+{"requestId":"93cad974-fc07-4e9c-81b1-357785678a4c","method":"POST","route":"/:id/assignment","status":201,"ms":16}
+{"requestId":"c0bf341a-24a4-44a1-9c62-6d123ae49dd4","method":"POST","route":"/:id/assignment","status":409,"ms":22}
+✔ concurrent assignment protects vehicle (105.6935ms)
+{"requestId":"bddca93b-938a-4c5b-ae35-0c51800c9cba","method":"POST","route":"/login","status":200,"ms":63}
+{"requestId":"ce91aa38-e966-499e-b7da-0c7760a98ffc","method":"POST","route":"/:id/assignment","status":201,"ms":13}
+{"requestId":"52e4c977-dee3-45bd-9918-191eaf8d24b5","method":"POST","route":"/:id/assignment","status":409,"ms":14}
+✔ concurrent assignment protects driver (106.4473ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1174.9678

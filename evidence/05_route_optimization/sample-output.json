@@ -1,0 +1,22 @@
+{
+  "feasible": true,
+  "stops": [
+    {
+      "id": "pickup",
+      "lat": 37.77,
+      "lon": -122.44,
+      "arrival_min": 1.91,
+      "load_kg": 25.0
+    },
+    {
+      "id": "delivery",
+      "lat": 37.78,
+      "lon": -122.43,
+      "arrival_min": 4.34,
+      "load_kg": 0.0
+    }
+  ],
+  "distance_km": 2.53,
+  "duration_min": 4.34,
+  "unassigned": []
+}

@@ -1,0 +1,21 @@
+2026-12-05T13:50:05.2733367+05:30 15|pending|0
+2026-12-05T13:50:06.2822862+05:30 15|pending|0
+2026-12-05T13:50:07.6175415+05:30 15|pending|1
+2026-12-05T13:50:08.8600219+05:30 15|pending|2
+2026-12-05T13:50:10.1637546+05:30 15|pending|2
+2026-12-05T13:50:11.3994502+05:30 15|failed|3
+worker-1  | 
+worker-1  | > worker
+worker-1  | > tsx src/worker.ts
+worker-1  | 
+worker-1  | {"event":"notification_attempt_failed","id":"notification-15","attempt":1}
+worker-1  | {"event":"notification_attempt_failed","id":"notification-15","attempt":2}
+worker-1  | {"event":"notification_attempt_failed","id":"notification-15","attempt":3}
+Recovery request 204 ee787833-24c9-41dc-9761-6c873b5355ef
+2026-12-05T13:50:16.9432472+05:30 15|pending|0
+2026-12-05T13:50:18.1400068+05:30 15|delivered|1
+worker-1  | 
+worker-1  | > worker
+worker-1  | > tsx src/worker.ts
+worker-1  | 
+worker-1  | {"event":"mock_notification_delivered","notificationId":15}

@@ -13,8 +13,9 @@ test("dispatcher optimizes and opens a saved route",async({page})=>{
  const name="Demo route "+randomUUID().slice(0,8);
  await page.getByLabel("Route name").fill(name);
  await page.getByRole("button",{name:"Optimize and save"}).click();
- await page.getByText(name,{exact:true}).click();
- await expect(page.getByRole("img",{name:"Schematic route path"})).toBeVisible();
- await expect(page.getByText(/Feasible route/)).toBeVisible();
+ const saved=page.locator("details").filter({has:page.getByText(name,{exact:true})});
+ await saved.getByText(name,{exact:true}).click();
+ await expect(saved.getByRole("img",{name:"Schematic route path"})).toBeVisible();
+ await expect(saved.getByText(/Feasible route/)).toBeVisible();
  await page.screenshot({path:"evidence/05_route_optimization/route.png",fullPage:true});
 });

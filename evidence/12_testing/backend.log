@@ -1,0 +1,26 @@
+
+> test
+> tsx --test test/*.test.ts
+
+{"requestId":"ed890c4c-9add-4d72-b9fa-7e72aa4c4364","method":"GET","route":"/api/health","status":200,"ms":5}
+✔ health and request ID (31.5579ms)
+{"requestId":"32258c38-18da-4f16-91de-6a77174a9ed2","method":"GET","route":null,"status":401,"ms":1}
+{"requestId":"e8e9fcbf-8df9-4a25-b72e-799ecce751e4","method":"GET","route":null,"status":401,"ms":1}
+✔ invalid and missing authentication (11.3695ms)
+{"requestId":"5fbfa60a-6826-4563-974a-296e46163f97","method":"POST","route":"/login","status":422,"ms":30}
+✔ invalid login returns a safe response (35.9939ms)
+{"requestId":"aa3b236f-585e-4ee5-a979-b555091491b1","method":"POST","route":"/api/v1/webhooks/shipping","status":401,"ms":1}
+✔ webhook signature is mandatory (3.9683ms)
+✔ valid and invalid shipment transitions (0.9251ms)
+﹣ cross-customer and cross-driver boundaries (0.0808ms) # SKIP
+﹣ refresh rotation, replay revocation and expired JWT (0.0687ms) # SKIP
+﹣ concurrent assignment protects vehicle (0.0716ms) # SKIP
+﹣ concurrent assignment protects driver (0.0512ms) # SKIP
+ℹ tests 9
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 1391.8681

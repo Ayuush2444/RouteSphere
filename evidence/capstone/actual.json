@@ -1,0 +1,69 @@
+{
+  "input": [
+    {
+      "event_id": "5d50436c-9358-4a7c-8666-d6777f1b39c4",
+      "lat": 37.79,
+      "lon": -122.42,
+      "vehicle_id": 25,
+      "occurred_at": "2026-12-05T08:29:38.140074+00:00",
+      "shipment_id": 74
+    },
+    {
+      "event_id": "52f2f022-50fc-4cca-9fdc-dffdbfd97a2b",
+      "lat": 37.7,
+      "lon": -122.42,
+      "vehicle_id": 25,
+      "occurred_at": "2026-12-05T06:29:38.140074+00:00",
+      "shipment_id": 74
+    },
+    {
+      "event_id": "5d50436c-9358-4a7c-8666-d6777f1b39c4",
+      "lat": 37.79,
+      "lon": -122.42,
+      "vehicle_id": 25,
+      "occurred_at": "2026-12-05T08:29:38.140074+00:00",
+      "shipment_id": 74
+    }
+  ],
+  "responses": [
+    {
+      "duplicate": false,
+      "projected": true
+    },
+    {
+      "duplicate": false,
+      "projected": false
+    },
+    {
+      "duplicate": true,
+      "projected": false
+    }
+  ],
+  "request_ids": [
+    "b54a9505-d905-4375-a283-8d5106a35990",
+    "8e1133ca-070c-42d9-8bea-049e7e4f5a67",
+    "7fdb5c8f-213b-44a1-8157-f202bb148ade"
+  ],
+  "latest": {
+    "event_id": "5d50436c-9358-4a7c-8666-d6777f1b39c4",
+    "vehicle_id": 25,
+    "shipment_id": 74,
+    "lat": 37.79,
+    "lon": -122.42,
+    "occurred_at": "2026-12-05T08:29:38.140074+00:00",
+    "ingested_at": "2026-12-05T08:29:38.190899+00:00"
+  },
+  "history": [
+    {
+      "event_id": "5d50436c-9358-4a7c-8666-d6777f1b39c4",
+      "occurred_at": "2026-12-05 08:29:38.140074+00:00",
+      "ingested_at": "2026-12-05 08:29:38.190899+00:00"
+    },
+    {
+      "event_id": "52f2f022-50fc-4cca-9fdc-dffdbfd97a2b",
+      "occurred_at": "2026-12-05 06:29:38.140074+00:00",
+      "ingested_at": "2026-12-05 08:29:38.243576+00:00"
+    }
+  ],
+  "shipment_status": "in_transit"
+}

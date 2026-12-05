@@ -1,0 +1,10 @@
+2026-12-05T13:54:09.0482289+05:30 stopped tracking
+503 /api/v1/fleet/positions e3ce8420-009c-4de7-9dfd-4f5b43202413
+200 /api/v1/fleet/positions 0280eb8f-a2f3-463f-9f1b-240442608fb8
+2026-12-05T13:54:25.6411477+05:30 stopped db
+503 /api/ready 23f45d15-3f32-4715-befb-d7a7fb76241f
+200 /api/ready 928e69f4-81aa-4f24-ae76-0b847fdf0aee
+2026-12-05T13:54:36.5925702+05:30 stopped redis
+200 /api/ready fe901c1e-503e-4395-9aca-ba558c070bd3
+200 /api/ready 7385eeb9-44d7-4148-b083-e11ff6934282
+PONG

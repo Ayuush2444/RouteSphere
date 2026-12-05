@@ -1,0 +1,8 @@
+NAME                     IMAGE                                                                     COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+routesphere-api-1        sha256:7595029312dc94814e6de6911b4e8b05f2b7a04b7aaacd85d437471efd844e41   "docker-entrypoint.s…"   api        4 minutes ago        Up 4 minutes (healthy)        
+routesphere-db-1         postgres:17-alpine                                                        "docker-entrypoint.s…"   db         26 seconds ago       Up 22 seconds (healthy)       5432/tcp
+routesphere-frontend-1   routesphere-frontend                                                      "docker-entrypoint.s…"   frontend   About a minute ago   Up About a minute (healthy)   127.0.0.1:4300->3000/tcp
+routesphere-proxy-1      nginx:alpine                                                              "/docker-entrypoint.…"   proxy      10 minutes ago       Up 10 minutes                 127.0.0.1:4343->443/tcp
+routesphere-redis-1      redis:7-alpine                                                            "docker-entrypoint.s…"   redis      26 seconds ago       Up 22 seconds (healthy)       6379/tcp
+routesphere-tracking-1   routesphere-tracking                                                      "python -m uvicorn t…"   tracking   About a minute ago   Up About a minute (healthy)   
+routesphere-worker-1     sha256:7595029312dc94814e6de6911b4e8b05f2b7a04b7aaacd85d437471efd844e41   "docker-entrypoint.s…"   worker     4 minutes ago        Up 4 minutes (healthy)        
