@@ -1,0 +1,7 @@
+services:
+  db:
+    ports: ["127.0.0.1:5439:5432"]
+    networks: [storage,web]
+  redis:
+    ports: ["127.0.0.1:6389:6379"]
+    networks: [storage,web]

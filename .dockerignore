@@ -1,0 +1,9 @@
+.git
+.venv
+.cache
+**/node_modules
+**/.next
+data
+evidence
+.env
+**/__pycache__
