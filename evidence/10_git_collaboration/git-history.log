@@ -1,0 +1,11 @@
+*   b2fe12b (HEAD -> main, tag: v0.1.0) merge: integrate verified RouteSphere assessment build
+|\  
+| * 9319977 (feature/logistics-stack) test: record local assessment verification and evidence
+| * 9a61f97 feat: verify inventory, route previews and browser workflows
+| * ecb5ced feat: implement local logistics and tracking stack
+|/  
+* 5cf2bcd docs: establish RouteSphere assessment scope
+
+  feature/logistics-stack
+* main
+
