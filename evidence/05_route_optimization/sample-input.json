@@ -1,0 +1,22 @@
+{
+  "depot": {
+    "lat": 37.76,
+    "lon": -122.44
+  },
+  "capacity": 1000,
+  "stops": [
+    {
+      "id": "pickup",
+      "lat": 37.77,
+      "lon": -122.44,
+      "load_delta": 25
+    },
+    {
+      "id": "delivery",
+      "lat": 37.78,
+      "lon": -122.43,
+      "load_delta": -25,
+      "after": "pickup"
+    }
+  ]
+}

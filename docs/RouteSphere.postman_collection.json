@@ -1,0 +1,662 @@
+{
+  "info": {
+    "name": "RouteSphere local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4300/api/v1"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "demoPassword",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "POST auth/login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"dispatcher1@demo.invalid\",\n  \"password\": \"{{demoPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST auth/register",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "POST auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/refresh"
+      }
+    },
+    {
+      "name": "POST auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout"
+      }
+    },
+    {
+      "name": "POST auth/reset/request",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/reset/request"
+      }
+    },
+    {
+      "name": "POST auth/reset/confirm",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/reset/confirm"
+      }
+    },
+    {
+      "name": "GET auth/profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/profile",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH auth/profile",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/auth/profile",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET auth/users",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/users",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH auth/users/{id}",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/auth/users/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET shipments",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST shipments",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET shipments/summary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments/summary",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET shipments/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH shipments/{id}",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/shipments/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DELETE shipments/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/shipments/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST shipments/{id}/assignment",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments/1/assignment",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"driver_id\": 9,\n  \"vehicle_id\": 6,\n  \"route_id\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST shipments/{id}/status",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments/1/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"in_transit\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST shipments/{id}/warehouse",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments/1/warehouse",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"scan\",\n  \"barcode\": \"DEMO-001\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET shipments/{id}/proof",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments/1/proof",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST shipments/{id}/proof",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments/1/proof",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST shipments/{id}/stops/{kind}",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments/1/stops/pickup",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST shipments/{id}/gps",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments/1/gps",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET shipments/{id}/tracking",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments/1/tracking",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET shipments/{id}/eta",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments/1/eta",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET shipments/{id}/label",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments/1/label",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET vehicles",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/vehicles",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST vehicles",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/vehicles",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH vehicles/{id}",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/vehicles/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET drivers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/drivers",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH drivers/{id}",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/drivers/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET customers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/customers",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET warehouses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/warehouses",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET maintenance",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/maintenance",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST maintenance",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/maintenance",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH maintenance/{id}",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/maintenance/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET routes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/routes",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST routes",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/routes",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST routes/optimize",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/routes/optimize",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET fleet/positions",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/fleet/positions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET analytics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/analytics",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET notifications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notifications",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH notifications/{id}",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/notifications/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET jobs/failed",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs/failed",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST jobs/{id}/retry",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/jobs/1/retry",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST geocode",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/geocode",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"address\": \"Harbor Hub\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST webhooks/shipping",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/webhooks/shipping"
+      }
+    }
+  ]
+}

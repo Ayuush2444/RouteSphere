@@ -1,0 +1,13 @@
+
+> test
+> vitest run
+
+
+ RUN  v5.1.2 D:/Ayush/Assessment 10/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  13:58:55
+   Duration  2.29s (environment 63%, import 27%, tests 7%, transform 3%)
+

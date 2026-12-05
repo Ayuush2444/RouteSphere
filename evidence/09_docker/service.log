@@ -1,0 +1,211 @@
+migrate-1  | Applied 002_warehouse_movement.sql
+redis-1    | 1:C 05 Dec 2026 08:30:20.736 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1    | 1:C 05 Dec 2026 08:30:20.737 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-1    | 1:C 05 Dec 2026 08:30:20.737 * Configuration loaded
+redis-1    | 1:M 05 Dec 2026 08:30:20.737 * monotonic clock: POSIX clock_gettime
+redis-1    | 1:M 05 Dec 2026 08:30:20.737 * Running mode=standalone, port=6379.
+redis-1    | 1:M 05 Dec 2026 08:30:20.738 * Server initialized
+redis-1    | 1:M 05 Dec 2026 08:30:20.746 * Reading RDB base file on AOF loading...
+redis-1    | 1:M 05 Dec 2026 08:30:20.747 * Loading RDB produced by version 7.4.12
+redis-1    | 1:M 05 Dec 2026 08:30:20.747 * RDB age 739 seconds
+redis-1    | 1:M 05 Dec 2026 08:30:20.747 * RDB memory usage when created 0.90 Mb
+redis-1    | 1:M 05 Dec 2026 08:30:20.747 * RDB is base AOF
+redis-1    | 1:M 05 Dec 2026 08:30:20.747 * Done loading RDB, keys loaded: 0, keys expired: 0.
+redis-1    | 1:M 05 Dec 2026 08:30:20.747 * DB loaded from base file appendonly.aof.1.base.rdb: 0.003 seconds
+redis-1    | 1:M 05 Dec 2026 08:30:20.782 * DB loaded from incr file appendonly.aof.1.incr.aof: 0.035 seconds
+redis-1    | 1:M 05 Dec 2026 08:30:20.782 * DB loaded from append only file: 0.041 seconds
+redis-1    | 1:M 05 Dec 2026 08:30:20.785 * Opening AOF incr file appendonly.aof.1.incr.aof on server start
+redis-1    | 1:M 05 Dec 2026 08:30:20.785 * Ready to accept connections tcp
+frontend-1  | 
+frontend-1  | > start
+frontend-1  | > next start -H 0.0.0.0
+frontend-1  | 
+frontend-1  | ▲ Next.js 16.5.0
+frontend-1  | - Local:         http://localhost:3000
+frontend-1  | - Network:       http://0.0.0.0:3000
+frontend-1  | ✓ Ready in 142ms
+frontend-1  | ✓ Running next.config.ts took 32ms
+api-1       | {"requestId":"dc0d2004-0a77-4092-9d43-f646512f9a56","method":"POST","route":"/login","status":200,"ms":47}
+api-1       | {"requestId":"9116c9dd-692f-43ce-aa81-06d1dedb08c0","method":"GET","route":"/","status":200,"ms":5}
+api-1       | {"requestId":"cda89a69-6b67-4b9c-ae3e-a9fdee118f3e","method":"GET","route":"/notifications","status":200,"ms":2}
+api-1       | {"requestId":"290398d1-eafe-4928-a173-4a9b20f408d4","method":"GET","route":"/summary","status":200,"ms":4}
+api-1       | {"requestId":"eb679efe-bf0e-4d03-819e-ed498eb3871f","method":"GET","route":"/analytics","status":200,"ms":7}
+api-1       | {"requestId":"e8d88463-89cf-4bd8-b3b1-1b1a6fe3fb2d","method":"GET","route":"/fleet/positions","status":200,"ms":61}
+api-1       | {"requestId":"f233ef11-6d9e-4193-93f1-2a225e0aec8d","method":"GET","route":"/vehicles","status":200,"ms":2}
+api-1       | {"requestId":"6687f046-649d-473b-8e10-d3c918b8d678","method":"GET","route":"/maintenance","status":200,"ms":4}
+api-1       | {"requestId":"93a68e4c-d3ef-4b74-86bb-e0532681ce99","method":"GET","route":"/users","status":200,"ms":2}
+api-1       | {"requestId":"5ec566d1-5443-4ba4-a0a3-889e443f1044","method":"POST","route":"/login","status":200,"ms":43}
+api-1       | {"requestId":"ebccbd2c-96b4-49a3-a90f-59b5ea92ba84","method":"POST","route":"/login","status":200,"ms":33}
+api-1       | {"requestId":"8e7febf6-0272-4855-9f70-8d7644de2011","method":"POST","route":"/login","status":200,"ms":36}
+api-1       | {"requestId":"c1e51fa4-8050-4507-a07e-d25bec8a6a76","method":"GET","route":"/drivers","status":200,"ms":4}
+api-1       | {"requestId":"b7b3cc2b-9713-492b-9b0b-75df403fb7a0","method":"GET","route":"/vehicles","status":200,"ms":1}
+api-1       | {"requestId":"10b95883-bcbb-4baa-82f6-ad57cd811af5","method":"GET","route":"/customers","status":200,"ms":1}
+api-1       | {"requestId":"a36323df-458f-4bbd-b1ce-a67ad3183df4","method":"POST","route":"/login","status":200,"ms":51}
+api-1       | {"requestId":"eade602c-9244-4d36-942d-d400962ef25d","method":"POST","route":"/","status":201,"ms":10}
+api-1       | {"requestId":"8c08da15-6171-4df9-8c57-ebb38531be04","method":"POST","route":"/:id/warehouse","status":204,"ms":8}
+api-1       | {"requestId":"704910bf-e54d-4f55-bb7c-42e27658ed30","method":"POST","route":"/:id/warehouse","status":204,"ms":4}
+api-1       | {"requestId":"1aa83922-37e5-4b28-bfed-bf4c0eca79cd","method":"GET","route":"/warehouse/inventory","status":200,"ms":3}
+api-1       | {"requestId":"bef828ed-e21a-4feb-af5e-6754ccaa7509","method":"POST","route":"/:id/warehouse","status":204,"ms":4}
+api-1       | {"requestId":"54ce108d-aee0-4ecb-9d18-46d925ab2d27","method":"POST","route":"/:id/warehouse","status":204,"ms":7}
+api-1       | {"requestId":"ac3be345-0112-4a2f-a70e-605e9c85c36a","method":"POST","route":"/:id/assignment","status":201,"ms":7}
+api-1       | {"requestId":"a4e8ece4-8d90-47e2-bf09-daa9de4b4339","method":"POST","route":"/:id/assignment","status":201,"ms":4}
+api-1       | {"requestId":"2ed45c4e-6a95-475a-8f41-2ea475c10824","method":"POST","route":"/:id/warehouse","status":204,"ms":4}
+api-1       | {"requestId":"0509828a-7395-4802-81f5-6ef34a4def06","method":"POST","route":"/:id/status","status":200,"ms":5}
+api-1       | {"requestId":"c4868580-60c0-4305-9b72-bcff273a195a","method":"POST","route":"/:id/stops/:kind","status":409,"ms":3}
+api-1       | {"requestId":"d71c2512-1360-4cb6-859f-34bcfea41269","method":"POST","route":"/:id/stops/:kind","status":204,"ms":4}
+api-1       | {"requestId":"3d7afa8b-f27b-49c4-a5c9-eff6f7b468d9","method":"POST","route":"/:id/stops/:kind","status":204,"ms":4}
+api-1       | {"requestId":"2e5c6a24-e181-4c52-9d35-faa90e1f707d","method":"POST","route":"/:id/proof","status":204,"ms":6}
+api-1       | {"requestId":"e3a0e568-d216-497d-b222-053e2f83c3a3","method":"GET","route":"/:id","status":200,"ms":3}
+api-1       | {"requestId":"7137442f-2a50-469e-87dd-e108b729e7ed","method":"GET","route":"/:id/proof","status":200,"ms":3}
+api-1       | {"requestId":"feaec218-e685-41f3-8432-f4a972e8e6d1","method":"POST","route":"/refresh","status":401,"ms":1}
+api-1       | {"requestId":"adda81e6-c4cb-4fbd-9032-f61f3dc3090e","method":"POST","route":"/login","status":200,"ms":38}
+api-1       | {"requestId":"a53eecfe-6028-47de-b1e4-552a2b2f9567","method":"GET","route":"/summary","status":200,"ms":3}
+api-1       | {"requestId":"9aa11a9e-9eb4-44b7-ac88-98ee1c1bb779","method":"GET","route":"/","status":200,"ms":4}
+api-1       | {"requestId":"d19be345-d973-44d4-95de-b59e25aa8c2c","method":"GET","route":"/analytics","status":200,"ms":4}
+api-1       | {"requestId":"966b2231-5c26-4e8b-9330-065b082dd7a9","method":"GET","route":"/notifications","status":200,"ms":4}
+api-1       | {"requestId":"cb2a74a7-1019-4891-a34e-36005fb5b570","method":"GET","route":"/fleet/positions","status":200,"ms":49}
+api-1       | {"requestId":"4d45519e-b925-4012-83c4-6f5d2d0c8f65","method":"GET","route":"/routes","status":200,"ms":4}
+api-1       | {"requestId":"9a8ca974-9a9e-4228-b39a-00c170d6272a","method":"GET","route":"/routes","status":304,"ms":2}
+api-1       | {"requestId":"4212e9ea-d27e-4de5-a117-7fba35106c81","method":"POST","route":"/routes","status":201,"ms":15}
+api-1       | {"requestId":"21f16330-8f0d-4ccf-a4d0-626f025bd550","method":"GET","route":"/notifications","status":304,"ms":2}
+api-1       | {"requestId":"4c3161b7-0bc7-4aae-ab5c-355aac0b9a6a","method":"GET","route":"/routes","status":200,"ms":3}
+api-1       | {"requestId":"696cfc7d-87f9-4e41-8781-ba091f185c0f","method":"GET","route":"/routes","status":304,"ms":1}
+api-1       | {"requestId":"739fc594-3526-4fe2-9245-00bdc96a6191","method":"GET","route":"/api/ready","status":200,"ms":3}
+api-1       | {"event":"db_pool_error","code":"error"}
+api-1       | {"event":"db_pool_error","code":"error"}
+api-1       | {"event":"db_pool_error","code":"error"}
+api-1       | {"event":"db_pool_error","code":"error"}
+api-1       | {"event":"db_pool_error","code":"error"}
+api-1       | {"event":"db_pool_error","code":"error"}
+api-1       | {"event":"db_pool_error","code":"error"}
+api-1       | {"requestId":"26813d82-0287-46a3-9142-2dbc758f22da","event":"service_failure","code":"ECONNREFUSED"}
+api-1       | {"requestId":"26813d82-0287-46a3-9142-2dbc758f22da","method":"GET","route":"/api/ready","status":503,"ms":2}
+api-1       | {"requestId":"0871b732-bb43-4959-82ac-49b5360e9280","event":"service_failure","code":"57P03"}
+api-1       | {"requestId":"0871b732-bb43-4959-82ac-49b5360e9280","method":"GET","route":"/api/ready","status":503,"ms":2}
+api-1       | {"requestId":"07b65c81-8d04-4783-a85f-3149a8206397","event":"service_failure","code":"57P03"}
+api-1       | {"requestId":"07b65c81-8d04-4783-a85f-3149a8206397","method":"GET","route":"/api/ready","status":503,"ms":2}
+api-1       | {"requestId":"1f20a5f7-c809-447a-8fe6-f792d736c3c3","method":"GET","route":"/api/ready","status":200,"ms":30}
+db-1        | 
+db-1        | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1        | 
+db-1        | 2026-12-05 08:30:21.935 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1        | 2026-12-05 08:30:21.936 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1        | 2026-12-05 08:30:21.936 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1        | 2026-12-05 08:30:21.944 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1        | 2026-12-05 08:30:21.976 UTC [29] LOG:  database system was interrupted; last known up at 2026-12-05 08:24:31 UTC
+db-1        | 2026-12-05 08:30:23.622 UTC [36] FATAL:  the database system is starting up
+db-1        | 2026-12-05 08:30:23.951 UTC [37] FATAL:  the database system is starting up
+db-1        | 2026-12-05 08:30:24.705 UTC [38] FATAL:  the database system is starting up
+db-1        | 2026-12-05 08:30:26.455 UTC [39] FATAL:  the database system is starting up
+db-1        | 2026-12-05 08:30:26.553 UTC [40] FATAL:  the database system is starting up
+db-1        | 2026-12-05 08:30:26.652 UTC [47] FATAL:  the database system is starting up
+db-1        | 2026-12-05 08:30:28.959 UTC [48] FATAL:  the database system is starting up
+db-1        | 2026-12-05 08:30:29.681 UTC [55] FATAL:  the database system is starting up
+db-1        | 2026-12-05 08:30:29.774 UTC [56] FATAL:  the database system is starting up
+db-1        | 2026-12-05 08:30:31.461 UTC [57] FATAL:  the database system is starting up
+worker-1    | 
+db-1        | 2026-12-05 08:30:31.708 UTC [58] FATAL:  the database system is starting up
+db-1        | 2026-12-05 08:30:31.908 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress
+db-1        | 2026-12-05 08:30:31.935 UTC [29] LOG:  redo starts at 0/202A9F8
+db-1        | 2026-12-05 08:30:32.710 UTC [65] FATAL:  the database system is not yet accepting connections
+worker-1    | > worker
+worker-1    | > tsx src/worker.ts
+worker-1    | 
+worker-1    | {"event":"mock_notification_delivered","notificationId":35}
+worker-1    | {"event":"mock_notification_delivered","notificationId":37}
+worker-1    | {"event":"mock_notification_delivered","notificationId":38}
+worker-1    | {"event":"mock_notification_delivered","notificationId":39}
+worker-1    | {"event":"mock_notification_delivered","notificationId":40}
+worker-1    | {"event":"mock_notification_delivered","notificationId":41}
+worker-1    | {"event":"mock_notification_delivered","notificationId":42}
+worker-1    | {"event":"mock_notification_delivered","notificationId":44}
+worker-1    | {"event":"mock_notification_delivered","notificationId":46}
+worker-1    | {"event":"mock_notification_delivered","notificationId":47}
+worker-1    | {"event":"mock_notification_delivered","notificationId":48}
+worker-1    | {"event":"mock_notification_delivered","notificationId":49}
+worker-1    | {"event":"mock_notification_delivered","notificationId":50}
+worker-1    | {"event":"mock_notification_delivered","notificationId":51}
+worker-1    | {"event":"mock_notification_delivered","notificationId":52}
+worker-1    | {"event":"mock_notification_delivered","notificationId":53}
+worker-1    | {"event":"mock_notification_delivered","notificationId":54}
+worker-1    | {"event":"mock_notification_delivered","notificationId":55}
+worker-1    | {"event":"mock_notification_delivered","notificationId":56}
+worker-1    | {"event":"db_pool_error","code":"error"}
+db-1        | 2026-12-05 08:30:32.710 UTC [65] DETAIL:  Consistent recovery state has not been yet reached.
+worker-1    | {"event":"worker_poll_failed"}
+db-1        | 2026-12-05 08:30:33.065 UTC [29] LOG:  invalid record length at 0/2B0FBA8: expected at least 24, got 0
+db-1        | 2026-12-05 08:30:33.065 UTC [29] LOG:  redo done at 0/2B0FB80 system usage: CPU: user: 0.03 s, system: 0.08 s, elapsed: 1.12 s
+db-1        | 2026-12-05 08:30:33.097 UTC [27] LOG:  checkpoint starting: end-of-recovery immediate wait
+db-1        | 2026-12-05 08:30:33.964 UTC [66] FATAL:  the database system is not yet accepting connections
+db-1        | 2026-12-05 08:30:33.964 UTC [66] DETAIL:  Consistent recovery state has not been yet reached.
+db-1        | 2026-12-05 08:30:34.755 UTC [27] LOG:  checkpoint complete: wrote 2444 buffers (14.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.943 s, sync=0.689 s, total=1.666 s; sync files=970, longest=0.007 s, average=0.001 s; distance=11156 kB, estimate=11156 kB; lsn=0/2B0FBA8, redo lsn=0/2B0FBA8
+db-1        | 2026-12-05 08:30:34.843 UTC [67] FATAL:  the database system is not yet accepting connections
+db-1        | 2026-12-05 08:30:34.843 UTC [67] DETAIL:  Consistent recovery state has not been yet reached.
+db-1        | 2026-12-05 08:30:34.989 UTC [1] LOG:  database system is ready to accept connections
+worker-1    | {"event":"queue_connection_error"}
+worker-1    | {"event":"queue_connection_error"}
+worker-1    | {"event":"worker_poll_failed"}
+worker-1    | {"event":"worker_poll_failed"}
+worker-1    | {"event":"worker_poll_failed"}
+worker-1    | {"event":"worker_poll_failed"}
+worker-1    | {"event":"worker_poll_failed"}
+tracking-1  | INFO:     192.168.16.6:60400 - "POST /gps HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "9f801d44-848b-48a8-bf4b-86c4884ed650", "method": "POST", "status": 200}
+tracking-1  | INFO:routesphere.tracking:{"requestId": "1f97f637-623e-473b-9da2-6b988f57cc48", "method": "GET", "status": 200}
+tracking-1  | INFO:     192.168.16.6:60400 - "GET /shipments/1/latest HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "527e4697-567a-46c7-96d9-54ed7a03d07f", "method": "GET", "status": 200}
+tracking-1  | INFO:     192.168.16.6:60404 - "GET /shipments/1/eta HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "ef17dd4d-f3f9-47f2-a50c-736d3565be6d", "method": "GET", "status": 200}
+tracking-1  | INFO:     127.0.0.1:53610 - "GET /ready HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "0f098c33-fc1d-4e8e-9af3-0e89517a692b", "method": "GET", "status": 200}
+tracking-1  | INFO:     192.168.16.6:60404 - "GET /shipments/1/latest HTTP/1.1" 200 OK
+tracking-1  | INFO:     192.168.16.6:60400 - "GET /shipments/1/eta HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "ba0490eb-d73a-43b1-b9f3-c8de3ae93f7c", "method": "GET", "status": 200}
+tracking-1  | INFO:     192.168.16.6:60400 - "GET /fleet HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "938a4d59-7bd4-4b05-a000-e77c9f75b0ea", "method": "GET", "status": 200}
+tracking-1  | INFO:routesphere.tracking:{"requestId": "d1a67962-24f6-4f38-b304-f4428603ef0c", "method": "GET", "status": 200}
+tracking-1  | INFO:     192.168.16.6:60400 - "GET /fleet HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "b6b429b2-37ee-485a-8dfb-ddf4b0efe94d", "method": "POST", "status": 200}
+tracking-1  | INFO:     192.168.16.6:60400 - "POST /optimize HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "430b8e56-3473-4b60-9124-805199ed591e", "method": "GET", "status": 200}
+tracking-1  | INFO:     127.0.0.1:53620 - "GET /ready HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "e14a09d0-51d5-4147-8f96-ba6a7bd3b598", "method": "GET", "status": 200}
+tracking-1  | INFO:     127.0.0.1:40368 - "GET /ready HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "fc7cddab-e4ec-41bc-8774-ac3a3e42a629", "method": "GET", "status": 200}
+tracking-1  | INFO:     127.0.0.1:40376 - "GET /ready HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "72159e25-9d3d-49c9-ad78-3233e50566e3", "method": "GET", "status": 200}
+tracking-1  | INFO:     127.0.0.1:54596 - "GET /ready HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "f220e073-7938-4d82-ae2b-a929285a265d", "method": "GET", "status": 200}
+tracking-1  | INFO:     127.0.0.1:54612 - "GET /ready HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "4aa97170-774e-4217-883c-9a4f3f81bc8a", "method": "GET", "status": 200}
+tracking-1  | INFO:     192.168.16.6:58914 - "GET /fleet HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "cd64cba1-98b6-42a6-9b07-416924feddde", "method": "GET", "status": 200}
+tracking-1  | INFO:     192.168.16.6:58914 - "GET /shipments/1/latest HTTP/1.1" 200 OK
+tracking-1  | INFO:     192.168.16.6:58918 - "GET /shipments/1/eta HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "16daa7fc-85b6-4001-9701-5d8f55cc4b40", "method": "GET", "status": 200}
+tracking-1  | INFO:routesphere.tracking:{"requestId": "c0aa0ff5-18bf-415e-bcd6-b34d343ef176", "method": "POST", "status": 200}
+tracking-1  | INFO:     192.168.16.6:58914 - "POST /gps HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "91ebf372-a410-4b8e-956b-e83ca1b3519d", "method": "GET", "status": 200}
+tracking-1  | INFO:     192.168.16.6:58914 - "GET /shipments/1/latest HTTP/1.1" 200 OK
+tracking-1  | INFO:     192.168.16.6:58918 - "GET /shipments/1/eta HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "a7f515a3-129d-4210-94b2-9b796b1e8aa2", "method": "GET", "status": 200}
+tracking-1  | INFO:routesphere.tracking:{"requestId": "95528851-bc81-4c1e-ba13-8af6301755f7", "method": "GET", "status": 200}
+tracking-1  | INFO:     192.168.16.6:58914 - "GET /shipments/1/latest HTTP/1.1" 200 OK
+tracking-1  | INFO:     192.168.16.6:58918 - "GET /shipments/1/eta HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "a502d870-d2fe-4f32-bdad-b4f22bacdb2d", "method": "GET", "status": 200}
+tracking-1  | INFO:routesphere.tracking:{"requestId": "e8d88463-89cf-4bd8-b3b1-1b1a6fe3fb2d", "method": "GET", "status": 200}
+tracking-1  | INFO:     192.168.16.6:58914 - "GET /fleet HTTP/1.1" 200 OK
+tracking-1  | INFO:     127.0.0.1:45464 - "GET /ready HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "d9779f36-3095-4938-91f6-e84b4d7adcef", "method": "GET", "status": 200}
+tracking-1  | INFO:routesphere.tracking:{"requestId": "cb2a74a7-1019-4891-a34e-36005fb5b570", "method": "GET", "status": 200}
+tracking-1  | INFO:     192.168.16.6:58914 - "GET /fleet HTTP/1.1" 200 OK
+tracking-1  | INFO:     192.168.16.6:58914 - "POST /optimize HTTP/1.1" 200 OK
+tracking-1  | INFO:routesphere.tracking:{"requestId": "4212e9ea-d27e-4de5-a117-7fba35106c81", "method": "POST", "status": 200}
+tracking-1  | INFO:     127.0.0.1:54702 - "GET /ready HTTP/1.1" 503 Service Unavailable
+tracking-1  | INFO:routesphere.tracking:{"requestId": "40f60d02-02ff-41ba-9564-60f1dce7b892", "method": "GET", "status": 503}
+tracking-1  | INFO:routesphere.tracking:{"requestId": "3ca24ff1-8267-47eb-8480-4222dba0d3ee", "method": "GET", "status": 503}
+tracking-1  | INFO:     127.0.0.1:54708 - "GET /ready HTTP/1.1" 503 Service Unavailable
+tracking-1  | INFO:     127.0.0.1:46152 - "GET /ready HTTP/1.1" 503 Service Unavailable
+tracking-1  | INFO:routesphere.tracking:{"requestId": "88b17a67-dc4e-416d-a619-2e69aad122ed", "method": "GET", "status": 503}
+tracking-1  | INFO:routesphere.tracking:{"requestId": "ddb8944f-de44-424c-8e6e-bee556adac82", "method": "GET", "status": 503}
+tracking-1  | INFO:     127.0.0.1:46158 - "GET /ready HTTP/1.1" 503 Service Unavailable

@@ -1,0 +1,358 @@
+ Image routesphere-api:local Building 
+ Image routesphere-tracking Building 
+ Image routesphere-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.41kB done
+#1 DONE 0.0s
+
+#2 [tracking internal] load build definition from Dockerfile
+#2 transferring dockerfile: 308B done
+#2 DONE 0.0s
+
+#3 [migrate internal] load build definition from Dockerfile
+#3 transferring dockerfile: 260B done
+#3 DONE 0.0s
+
+#4 [frontend internal] load build definition from Dockerfile
+#4 transferring dockerfile: 341B done
+#4 DONE 0.0s
+
+#5 [frontend internal] load metadata for docker.io/library/node:24-alpine
+#5 ...
+
+#6 [tracking internal] load metadata for docker.io/library/python:3.11-slim
+#6 DONE 0.8s
+
+#7 [migrate internal] load .dockerignore
+#7 transferring context: 118B done
+#7 DONE 0.0s
+
+#8 [tracking internal] load build context
+#8 transferring context: 16.99kB 0.0s done
+#8 DONE 0.0s
+
+#5 [migrate internal] load metadata for docker.io/library/node:24-alpine
+#5 DONE 0.9s
+
+#9 [tracking 1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#9 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#9 DONE 0.0s
+
+#10 [tracking 2/5] WORKDIR /app
+#10 CACHED
+
+#11 [tracking 3/5] COPY tracking/requirements.lock.txt /app/requirements.txt
+#11 CACHED
+
+#12 [frontend internal] load .dockerignore
+#12 transferring context: 74B done
+#12 DONE 0.0s
+
+#13 [frontend internal] load build context
+#13 DONE 0.0s
+
+#14 [frontend 1/7] FROM docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+#14 resolve docker.io/library/node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 0.0s done
+#14 DONE 0.0s
+
+#15 [migrate internal] load build context
+#15 transferring context: 207.48kB 0.0s done
+#15 DONE 0.0s
+
+#16 [tracking 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#16 ...
+
+#17 [migrate 4/7] RUN npm ci --omit=dev
+#17 CACHED
+
+#18 [migrate 6/7] COPY database /app/database
+#18 CACHED
+
+#19 [migrate 2/7] WORKDIR /app/backend
+#19 CACHED
+
+#20 [migrate 3/7] COPY backend/package*.json ./
+#20 CACHED
+
+#21 [migrate 5/7] COPY backend/src ./src
+#21 CACHED
+
+#22 [migrate 7/7] COPY docs/openapi.json /app/docs/openapi.json
+#22 CACHED
+
+#13 [frontend internal] load build context
+#13 transferring context: 12.18kB 0.0s done
+#13 DONE 0.0s
+
+#23 [frontend build 3/6] COPY package*.json ./
+#23 CACHED
+
+#24 [frontend build 2/6] WORKDIR /app
+#24 CACHED
+
+#25 [frontend build 4/6] RUN npm ci
+#25 CACHED
+
+#26 [frontend build 5/6] COPY . .
+#26 DONE 0.0s
+
+#27 [migrate] exporting to image
+#27 exporting layers done
+#27 exporting manifest sha256:676989d62ab179e9ccdc732284dd5fec8e1c5c72f20bbbb4c1c5d6127d365300 done
+#27 exporting config sha256:7316aeb3d1a184808251d9ae944739ff49a29563af5cd97f8a139b96e6229d64 done
+#27 exporting attestation manifest sha256:fd5a51f5423e54d164d5fe8cd21c27fa7c4c718fcaa0ff67a69fecde009ec730 0.0s done
+#27 exporting manifest list sha256:80ba4b2e86c0ca386f75f9f0ed902663318495850ae44e89412de120685e632b 0.0s done
+#27 naming to docker.io/library/routesphere-api:local done
+#27 unpacking to docker.io/library/routesphere-api:local done
+#27 DONE 0.1s
+
+#28 [migrate] resolving provenance for metadata file
+#28 DONE 0.0s
+
+#29 [frontend build 6/6] RUN npm run build
+#29 0.330 
+#29 0.330 > build
+#29 0.330 > next build
+#29 0.330 
+#29 0.686 ▲ Next.js 16.5.0 (Turbopack)
+#29 0.722 ✓ Running next.config.ts took 36ms
+#29 0.744 
+#29 0.768   Creating an optimized production build ...
+#29 2.666 ✓ Compiled successfully in 1895ms
+#29 2.669   Running TypeScript ...
+#29 2.674 
+#29 2.674   We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+#29 2.674   The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+#29 2.674 
+#29 2.675   	- allowJs was set to true
+#29 2.675   	- include was updated to add '.next/dev/types/**/*.ts'
+#29 2.675 
+#29 2.675   The following mandatory changes were made to your tsconfig.json:
+#29 2.675 
+#29 2.675   	- isolatedModules was set to true (requirement for SWC / Babel)
+#29 2.675 
+#29 5.457   Finished TypeScript in 2.8s ...
+#29 5.459   Collecting page data using 4 workers ...
+#29 ...
+
+#16 [tracking 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#16 1.482 Collecting annotated-doc==0.0.7 (from -r requirements.txt (line 1))
+#16 1.539   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#16 1.558 Collecting annotated-types==0.8.0 (from -r requirements.txt (line 2))
+#16 1.571   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#16 1.608 Collecting anyio==4.16.0 (from -r requirements.txt (line 3))
+#16 1.624   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#16 1.664 Collecting certifi==2026.11.20 (from -r requirements.txt (line 4))
+#16 1.698   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#16 1.730 Collecting click==8.5.1 (from -r requirements.txt (line 5))
+#16 1.745   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#16 1.765 Collecting colorama==0.4.6 (from -r requirements.txt (line 6))
+#16 1.775   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+#16 2.564 Collecting coverage==7.18.0 (from -r requirements.txt (line 7))
+#16 2.575   Downloading coverage-7.18.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+#16 2.679 Collecting fastapi==0.165.1 (from -r requirements.txt (line 8))
+#16 2.689   Downloading fastapi-0.165.1-py3-none-any.whl.metadata (27 kB)
+#16 2.705 Collecting h11==0.16.0 (from -r requirements.txt (line 9))
+#16 2.714   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#16 2.738 Collecting httpcore==1.0.9 (from -r requirements.txt (line 10))
+#16 2.747   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#16 2.775 Collecting httpx==0.29.0 (from -r requirements.txt (line 11))
+#16 2.783   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#16 2.815 Collecting idna==3.21 (from -r requirements.txt (line 12))
+#16 2.828   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#16 2.849 Collecting iniconfig==2.3.1 (from -r requirements.txt (line 13))
+#16 2.857   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#16 2.882 Collecting opentelemetry-api==1.46.1 (from -r requirements.txt (line 14))
+#16 2.889   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#16 2.891 Requirement already satisfied: packaging==26.4 in /usr/local/lib/python3.11/site-packages (from -r requirements.txt (line 15)) (26.4)
+#16 2.912 Collecting pluggy==1.7.0 (from -r requirements.txt (line 16))
+#16 2.923   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#16 2.950 Collecting psycopg==3.3.9 (from -r requirements.txt (line 17))
+#16 2.958   Downloading psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
+#16 3.150 Collecting psycopg-binary==3.3.9 (from -r requirements.txt (line 18))
+#16 3.162   Downloading psycopg_binary-3.3.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+#16 3.290 Collecting pydantic==2.14.4 (from -r requirements.txt (line 19))
+#16 3.300   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#16 3.314      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 13.5 MB/s eta 0:00:00
+#16 4.343 Collecting pydantic_core==2.50.5 (from -r requirements.txt (line 20))
+#16 4.352   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#16 4.381 Collecting Pygments==2.21.0 (from -r requirements.txt (line 21))
+#16 4.388   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#16 4.442 Collecting pytest==9.2.0 (from -r requirements.txt (line 22))
+#16 4.450   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#16 4.476 Collecting pytest-cov==7.1.0 (from -r requirements.txt (line 23))
+#16 4.488   Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+#16 5.021 Collecting ruff==0.17.6 (from -r requirements.txt (line 24))
+#16 5.033   Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+#16 5.082 Collecting starlette==1.10.0 (from -r requirements.txt (line 25))
+#16 5.095   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#16 5.111 Collecting typing-inspection==0.4.5 (from -r requirements.txt (line 26))
+#16 5.120   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#16 5.142 Collecting typing_extensions==4.16.0 (from -r requirements.txt (line 27))
+#16 5.152   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#16 5.170 Collecting tzdata==2026.6 (from -r requirements.txt (line 28))
+#16 5.178   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#16 5.213 Collecting uvicorn==0.55.0 (from -r requirements.txt (line 29))
+#16 5.224   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+#16 5.434 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#16 5.442 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#16 5.452 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#16 5.460    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 19.9 MB/s eta 0:00:00
+#16 5.473 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#16 5.482    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 19.4 MB/s eta 0:00:00
+#16 5.490 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#16 5.498    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 23.9 MB/s eta 0:00:00
+#16 5.508 Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+#16 5.521 Downloading coverage-7.18.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (265 kB)
+#16 5.536    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 265.3/265.3 kB 19.7 MB/s eta 0:00:00
+#16 5.547 Downloading fastapi-0.165.1-py3-none-any.whl (159 kB)
+#16 5.581    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 159.9/159.9 kB 4.6 MB/s eta 0:00:00
+#16 5.588 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#16 5.600 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#16 5.607    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 20.1 MB/s eta 0:00:00
+#16 5.615 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#16 5.621    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 17.9 MB/s eta 0:00:00
+#16 5.627 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#16 5.921    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.8/69.8 kB 205.1 kB/s eta 0:00:00
+#16 5.928 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#16 5.936 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#16 5.946    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.4/65.4 kB 7.2 MB/s eta 0:00:00
+#16 5.953 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#16 5.962 Downloading psycopg-3.3.9-py3-none-any.whl (219 kB)
+#16 5.980    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 219.0/219.0 kB 13.4 MB/s eta 0:00:00
+#16 ...
+
+#29 [frontend build 6/6] RUN npm run build
+#29 5.763   Generating static pages using 4 workers (0/3) ...
+#29 5.919 ✓ Generating static pages using 4 workers (3/3) in 156ms
+#29 5.925   Finalizing page optimization ...
+#29 5.940 
+#29 5.943 Route (app)
+#29 5.943 ┌ ○ /
+#29 5.943 └ ○ /_not-found
+#29 5.943 
+#29 5.943 
+#29 5.943 ○  (Static)  prerendered as static content
+#29 5.943 
+#29 DONE 6.0s
+
+#16 [tracking 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#16 5.989 Downloading psycopg_binary-3.3.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+#16 6.937    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 4.2 MB/s eta 0:00:00
+#16 6.945 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#16 7.061    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 4.4 MB/s eta 0:00:00
+#16 7.071 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#16 8.267    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 1.9 MB/s eta 0:00:00
+#16 8.274 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#16 8.499    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 5.6 MB/s eta 0:00:00
+#16 8.514 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#16 8.603    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 411.8/411.8 kB 4.7 MB/s eta 0:00:00
+#16 8.610 Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+#16 8.619 Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.6 MB)
+#16 ...
+
+#24 [frontend build 2/6] WORKDIR /app
+#24 CACHED
+
+#30 [frontend stage-1 3/3] COPY --from=build /app /app
+#30 DONE 3.5s
+
+#16 [tracking 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#16 11.31    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.6/10.6 MB 3.9 MB/s eta 0:00:00
+#16 11.32 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#16 11.34    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 4.6 MB/s eta 0:00:00
+#16 11.35 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#16 11.35 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#16 11.36    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 4.9 MB/s eta 0:00:00
+#16 11.37 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#16 11.43    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 5.6 MB/s eta 0:00:00
+#16 11.44 Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+#16 11.49    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.5/87.5 kB 1.8 MB/s eta 0:00:00
+#16 11.62 Installing collected packages: tzdata, typing_extensions, ruff, Pygments, psycopg-binary, pluggy, iniconfig, idna, h11, coverage, colorama, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pytest, pydantic_core, psycopg, opentelemetry-api, httpcore, anyio, starlette, pytest-cov, pydantic, httpx, fastapi
+#16 13.56 Successfully installed Pygments-2.21.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 colorama-0.4.6 coverage-7.18.0 fastapi-0.165.1 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.21 iniconfig-2.3.1 opentelemetry-api-1.46.1 pluggy-1.7.0 psycopg-3.3.9 psycopg-binary-3.3.9 pydantic-2.14.4 pydantic_core-2.50.5 pytest-9.2.0 pytest-cov-7.1.0 ruff-0.17.6 starlette-1.10.0 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 uvicorn-0.55.0
+#16 13.56 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#16 13.65 
+#16 13.65 [notice] A new release of pip is available: 24.0 -> 26.3
+#16 13.65 [notice] To update, run: pip install --upgrade pip
+#16 DONE 14.3s
+
+#31 [frontend] exporting to image
+#31 exporting layers
+#31 ...
+
+#32 [tracking 5/5] COPY tracking /app/tracking
+#32 DONE 0.0s
+
+#33 [tracking] exporting to image
+#33 exporting layers 2.3s done
+#33 exporting manifest sha256:c3e1565b595e03b6f1d66eaa75d2e468a6ff6721f7dc66d9b02da3868e0788b4 0.0s done
+#33 exporting config sha256:fbc171a11797d893b48ebeb71052425a0a084e160fb3af7b89f77109cbcf6bec 0.0s done
+#33 exporting attestation manifest sha256:dcb6f764b0de7980d90aece2505aafa809ed0a4587297fb3b9ec8e0ef65ad76c 0.0s done
+#33 exporting manifest list sha256:8e2e122ba1391f3be331ae24b962aa1dd5fa55a92ee02232e8aa9fe1e57f4d22 0.0s done
+#33 naming to docker.io/library/routesphere-tracking:latest done
+#33 unpacking to docker.io/library/routesphere-tracking:latest
+#33 unpacking to docker.io/library/routesphere-tracking:latest 0.6s done
+#33 DONE 3.0s
+
+#34 [tracking] resolving provenance for metadata file
+#34 DONE 0.0s
+
+#31 [frontend] exporting to image
+#31 exporting layers 13.0s done
+#31 exporting manifest sha256:c8aaee612881aaf255596b1fa95fbab5579ee59f8ee30a06866461c98ee5a6b6 done
+#31 exporting config sha256:06e4caf9aee637834e39cbd91feca391830a72af5acb78acf5bcb2b155d1e3c6 0.0s done
+#31 exporting attestation manifest sha256:1bc0889312af33c330885fd08cc93e36f067d689ae620e623e5e8c2e93dc7203 0.0s done
+#31 exporting manifest list sha256:5085381b76088281fb5b03cf168ea7ed7afe252fd68ae2aa98bca5126dac5ccf done
+#31 naming to docker.io/library/routesphere-frontend:latest done
+#31 unpacking to docker.io/library/routesphere-frontend:latest
+#31 unpacking to docker.io/library/routesphere-frontend:latest 5.5s done
+#31 DONE 18.5s
+
+#35 [frontend] resolving provenance for metadata file
+#35 DONE 0.0s
+ Image routesphere-api:local Built 
+ Image routesphere-tracking Built 
+ Image routesphere-frontend Built 
+ Container routesphere-api-1 Running 
+ Container routesphere-worker-1 Running 
+ Container routesphere-proxy-1 Running 
+ Container routesphere-db-1 Running 
+ Container routesphere-redis-1 Running 
+ Container routesphere-tracking-1 Recreate 
+ Container routesphere-frontend-1 Recreate 
+ Container routesphere-frontend-1 Recreated 
+ Container routesphere-tracking-1 Recreated 
+ Container routesphere-redis-1 Waiting 
+ Container routesphere-db-1 Waiting 
+ Container routesphere-redis-1 Healthy 
+ Container routesphere-db-1 Healthy 
+ Container routesphere-migrate-1 Starting 
+ Container routesphere-migrate-1 Started 
+ Container routesphere-migrate-1 Waiting 
+ Container routesphere-migrate-1 Exited 
+ Container routesphere-tracking-1 Starting 
+ Container routesphere-tracking-1 Started 
+ Container routesphere-tracking-1 Waiting 
+ Container routesphere-tracking-1 Healthy 
+ Container routesphere-api-1 Waiting 
+ Container routesphere-api-1 Healthy 
+ Container routesphere-frontend-1 Starting 
+ Container routesphere-frontend-1 Started 
+ Container routesphere-frontend-1 Waiting 
+ Container routesphere-frontend-1 Healthy 
+ Container routesphere-redis-1 Waiting 
+ Container routesphere-migrate-1 Waiting 
+ Container routesphere-tracking-1 Waiting 
+ Container routesphere-api-1 Waiting 
+ Container routesphere-worker-1 Waiting 
+ Container routesphere-frontend-1 Waiting 
+ Container routesphere-proxy-1 Waiting 
+ Container routesphere-db-1 Waiting 
+ Container routesphere-migrate-1 Exited 
+ Container routesphere-frontend-1 Healthy 
+ Container routesphere-proxy-1 Healthy 
+ Container routesphere-redis-1 Healthy 
+ Container routesphere-db-1 Healthy 
+ Container routesphere-api-1 Healthy 
+ Container routesphere-tracking-1 Healthy 
+ Container routesphere-worker-1 Healthy 

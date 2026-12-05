@@ -1,0 +1,19 @@
+name: Local verification reference
+on:
+  workflow_dispatch:
+jobs:
+  verification:
+    if: ${{ false }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          ./scripts/setup.ps1 -SkipStart
+          ./scripts/run-local-ci.ps1
+  image-publishing-and-deployment:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "RouteSphere uses a local Compose stack."
+

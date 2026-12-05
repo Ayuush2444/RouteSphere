@@ -1,0 +1,115 @@
+name: routesphere
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: routesphere
+      POSTGRES_DB: routesphere
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run setup to generate configuration}
+    volumes:
+      - ./data/docker/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U routesphere -d routesphere]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks: [storage]
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --appendonly, "yes"]
+    volumes:
+      - ./data/docker/redis:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks: [storage]
+  migrate:
+    image: routesphere-api:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://routesphere:${POSTGRES_PASSWORD}@db/routesphere
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?Run setup to generate configuration}
+    command: [sh, -c, "./node_modules/.bin/tsx src/migrate.ts && ./node_modules/.bin/tsx src/seed.ts"]
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [storage]
+  tracking:
+    build:
+      context: .
+      dockerfile: tracking/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://routesphere:${POSTGRES_PASSWORD}@db/routesphere
+      TRACKING_KEY: ${TRACKING_KEY:?Run setup to generate configuration}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4311/ready')"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    restart: unless-stopped
+    networks: [storage]
+  api:
+    image: routesphere-api:local
+    environment:
+      DATABASE_URL: postgresql://routesphere:${POSTGRES_PASSWORD}@db/routesphere
+      JWT_SECRET: ${JWT_SECRET:?Run setup to generate configuration}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:?Run setup to generate configuration}
+      TRACKING_KEY: ${TRACKING_KEY}
+      TRACKING_URL: http://tracking:4311
+      BIND_HOST: 0.0.0.0
+      SECURE_COOKIE: ${SECURE_COOKIE:-0}
+      LOCAL_RESET: "1"
+      RESET_DIR: /mailbox
+    volumes:
+      - ./data/mailbox:/mailbox
+    depends_on:
+      tracking: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://localhost:4310/api/ready').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    restart: unless-stopped
+    networks: [web, storage]
+  worker:
+    image: routesphere-api:local
+    environment:
+      DATABASE_URL: postgresql://routesphere:${POSTGRES_PASSWORD}@db/routesphere
+      REDIS_HOST: redis
+      MOCK_NOTIFICATION_MODE: ${MOCK_NOTIFICATION_MODE:-normal}
+    command: [npm, run, worker]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('node:net').connect(6379,'redis',()=>{s.end()});s.on('error',()=>process.exit(1));"]
+      interval: 10s
+      timeout: 3s
+      retries: 4
+    restart: unless-stopped
+    networks: [storage]
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:${WEB_PORT:-4300}:3000"]
+    environment:
+      API_URL: http://api:4310
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://localhost:3000').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    restart: unless-stopped
+    networks: [web]
+networks:
+  web:
+  storage:
+    internal: true
