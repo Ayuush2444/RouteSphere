@@ -1,0 +1,13 @@
+.env
+.venv/
+.cache/
+node_modules/
+.next/
+data/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+next-env.d.ts
+*.tsbuildinfo
+
